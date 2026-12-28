@@ -1,0 +1,32 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: "**/package-lock.json"
+      - run: npm ci
+      - run: npm ci --prefix server
+      - run: npm ci --prefix client
+      - run: npm run check:ui
+      - run: npm test
+      - name: Build the client
+        run: npm run build
+        env:
+          VITE_SITE_NAME: PlaceHub
+          VITE_SITE_URL: https://placehub.example.com
+          VITE_OPERATOR_NAME: Placement Office
+          VITE_CONTACT_EMAIL: placements@example.com

@@ -1,0 +1,16 @@
+# Dependencies and builds
+node_modules/
+client/dist/
+
+# Secrets
+.env
+
+# The built-in development database
+server/.data/
+
+# Logs, editors and operating systems
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
